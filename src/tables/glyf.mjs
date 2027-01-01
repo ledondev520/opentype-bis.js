@@ -85,6 +85,9 @@ function parseGlyph(glyph, data, start) {
         }
 
         check.argument(flags.length === numberOfCoordinates, 'Bad flags.');
+        // Preserve all point flags, including OVERLAP_SIMPLE, for callers that
+        // need to round-trip the original glyf data.
+        glyph.flags = flags;
 
         if (endPointIndices.length > 0) {
             const points = [];
@@ -130,6 +133,7 @@ function parseGlyph(glyph, data, start) {
         while (moreComponents) {
             flags = p.parseUShort();
             const component = {
+                flags,
                 glyphIndex: p.parseUShort(),
                 xScale: 1,
                 scale01: 0,
